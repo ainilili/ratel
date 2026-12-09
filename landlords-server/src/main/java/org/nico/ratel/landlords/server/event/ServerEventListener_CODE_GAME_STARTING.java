@@ -83,9 +83,9 @@ public class ServerEventListener_CODE_GAME_STARTING implements ServerEventListen
 
 
 	/**
-	 * 通知房间内的观战人员游戏开始
+	 * Notify the watchers in the room that the game started
 	 *
-	 * @param room	房间
+	 * @param room	room
 	 */
 	private void notifyWatcherGameStart(Room room) {
 		String result = MapHelper.newInstance()

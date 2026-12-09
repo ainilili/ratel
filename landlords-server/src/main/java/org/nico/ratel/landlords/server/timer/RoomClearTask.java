@@ -132,10 +132,10 @@ public class RoomClearTask extends TimerTask {
 	}
 
 	/**
-	 * 通知观战者玩家被提出房间
+	 * Notify watchers that a player was kicked from the room
 	 *
-	 * @param room	房间
-	 * @param player	被提出的玩家
+	 * @param room	room
+	 * @param player	the kicked player
 	 */
 	private void notifyWatcherClientKick(Room room, ClientSide player) {
 		for (ClientSide watcher : room.getWatcherList()) {

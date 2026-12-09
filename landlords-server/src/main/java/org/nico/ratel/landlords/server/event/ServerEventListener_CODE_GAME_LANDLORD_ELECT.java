@@ -127,10 +127,10 @@ public class ServerEventListener_CODE_GAME_LANDLORD_ELECT implements ServerEvent
 	}
 
 	/**
-	 * 通知房间内的观战人员谁是地主
+	 * Notify the watchers in the room who the landlord is
 	 *
-	 * @param room	房间
-	 * @param landlord 地主
+	 * @param room	room
+	 * @param landlord landlord
 	 */
 	private void notifyWatcherConfirmLandlord(Room room, ClientSide landlord) {
 		String json = MapHelper.newInstance()
@@ -144,9 +144,9 @@ public class ServerEventListener_CODE_GAME_LANDLORD_ELECT implements ServerEvent
 	}
 
 	/**
-	 * 通知房间内的观战人员抢地主情况
+	 * Notify the watchers in the room of the landlord bidding
 	 *
-	 * @param room	房间
+	 * @param room	room
 	 */
 	private void notifyWatcherRobLandlord(Room room, ClientSide player) {
 		for (ClientSide watcher : room.getWatcherList()) {

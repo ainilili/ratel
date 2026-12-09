@@ -37,10 +37,10 @@ public class ServerEventListener_CODE_CLIENT_EXIT implements ServerEventListener
 	}
 
 	/**
-	 * 通知所有观战者玩家退出游戏
+	 * Notify all watchers that a player left the game
 	 *
-	 * @param room 房间
-	 * @param player 退出游戏玩家
+	 * @param room room
+	 * @param player the player who left
 	 */
 	private void notifyWatcherClientExit(Room room, ClientSide player) {
 		for (ClientSide watcher : room.getWatcherList()) {

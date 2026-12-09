@@ -18,7 +18,7 @@ public class ClientEventListener_CODE_GAME_WATCH extends ClientEventListener {
 
     @Override
     public void call(Channel channel, String wrapData) {
-        // 退出观战模式后不处理观战请求
+        // Ignore watch events after leaving watch mode
         if (!User.INSTANCE.isWatching()) {
             return;
         }
@@ -32,47 +32,47 @@ public class ClientEventListener_CODE_GAME_WATCH extends ClientEventListener {
                 printJoinPlayerInfo(rawData);
                 break;
 
-            // 游戏开始
+            // Game started
             case CODE_GAME_STARTING:
                 printGameStartInfo(rawData);
                 break;
 
-            // 抢地主
+            // Landlord bidding
             case CODE_GAME_LANDLORD_ELECT:
                 printRobLandlord(rawData);
                 break;
 
-            // 地主确认
+            // Landlord confirmed
             case CODE_GAME_LANDLORD_CONFIRM:
                 printConfirmLandlord(rawData);
                 break;
 
-            // 出牌
+            // Cards played
             case CODE_SHOW_POKERS:
                 printPlayPokers(rawData);
                 break;
 
-            // 不出（过）
+            // Pass
             case CODE_GAME_POKER_PLAY_PASS:
                 printPlayPass(rawData);
                 break;
 
-            // 玩家退出（此时可以退出观战，修改User.isWatching状态）
+            // Player left (watch mode can end here; update User.isWatching)
             case CODE_CLIENT_EXIT:
                 printPlayerExit(rawData, channel);
                 break;
 
-            // 玩家被提出房间
+            // Player kicked from the room
             case CODE_CLIENT_KICK:
                 printKickInfo(rawData);
                 break;
 
-            // 游戏结束（此时可以退出观战，修改User.isWatching状态）
+            // Game over (watch mode can end here; update User.isWatching)
             case CODE_GAME_OVER:
                 printGameResult(rawData, channel);
                 break;
 
-            // 其他事件忽略
+            // Ignore other events
             default:
                 break;
         }
@@ -124,10 +124,10 @@ public class ClientEventListener_CODE_GAME_WATCH extends ClientEventListener {
         SimplePrinter.printNotice("");
         SimplePrinter.printNotice("");
 
-        // 修改玩家是否观战状态
+        // Update the player's watching state
         User.INSTANCE.setWatching(false);
 
-        // 退出watch展示
+        // Exit the watch display
         get(ClientEventCode.CODE_SHOW_OPTIONS).call(channel, "");
     }
 
