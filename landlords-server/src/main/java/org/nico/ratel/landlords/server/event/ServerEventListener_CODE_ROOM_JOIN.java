@@ -74,10 +74,10 @@ public class ServerEventListener_CODE_ROOM_JOIN implements ServerEventListener {
 	}
 
 	/**
-	 * 通知观战者玩家加入房间
+	 * Notify watchers that a player joined the room
 	 *
-	 * @param room	房间
-	 * @param clientSide	玩家
+	 * @param room	room
+	 * @param clientSide	player
 	 */
 	private void notifyWatcherJoinRoom(Room room, ClientSide clientSide) {
 		for (ClientSide watcher : room.getWatcherList()) {

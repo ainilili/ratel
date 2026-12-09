@@ -51,10 +51,10 @@ public class ServerEventListener_CODE_GAME_POKER_PLAY_PASS implements ServerEven
 	}
 
 	/**
-	 * 通知观战者玩家不出牌
+	 * Notify watchers that the player passed
 	 *
-	 * @param room	房间
-	 * @param player	不出牌的玩家
+	 * @param room	room
+	 * @param player	the player who passed
 	 */
 	private void notifyWatcherPlayPass(Room room, ClientSide player) {
 		for (ClientSide watcher : room.getWatcherList()) {

@@ -3,7 +3,7 @@ package org.nico.ratel.landlords.helper;
 /** 
  * 
  * @author nico
- * @version createTime：2018年11月4日 下午6:29:32
+ * @version createTime: 2018-11-04 18:29:32
  */
 
 public class TimeHelper {
