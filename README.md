@@ -1,5 +1,7 @@
 # Ratel
 
+English | [简体中文](README_CN.md)
+
 [![GitHub forks](https://img.shields.io/github/forks/ainilili/ratel?style=flat-square)](https://github.com/ainilili/ratel/network)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/ainilili/ratel?style=flat-square)
 ![GitHub all releases](https://img.shields.io/github/downloads/ainilili/ratel/total?logo=spring&style=flat-square)
@@ -8,79 +10,84 @@
 ![Build ratel(Java with Maven)](https://github.com/ainilili/ratel/workflows/Build%20ratel(Java%20with%20Maven)/badge.svg?branch=master)
 ![Docker Image Version (latest by date)](https://img.shields.io/docker/v/kebyn/ratel?label=Docker&logo=docker&style=flat-square)
 
-# 本项目不再维护，请体验[👉 全新版本](https://github.com/ratel-online/server)，支持癞子模式，德州扑克，增加超时机制，完美复现欢乐斗地主，[在线体验地址](http://ratel.isnico.com/)
+# This project is no longer maintained. Try the [👉 new version](https://github.com/ratel-online/server): it supports wildcard (laizi) mode and Texas Hold'em, adds turn timeouts, and faithfully recreates Happy Landlords. [Play online](http://ratel.isnico.com/)
 
-## 介绍
-基于Netty实现的命令行斗地主游戏，为划水摸鱼而生~
+## Introduction
+A command-line Dou Dizhu (Fight the Landlord) card game built on Netty, made for slacking off at work~
 
-## 安装
-首先下载打包，确保本地安装有maven及JRE环境：
+## Installation
+First download and build it. Make sure Maven and a JRE are installed:
 ```powershell
 git clone https://github.com/ainilili/ratel.git
 cd ratel
 mvn install package
 ```
-接下来分别运行 ``landlords-client`` 和 ``landlords-server`` 的 ``target`` 文件夹下的Jar包：
+Then run the jars in the ``target`` folders of ``landlords-server`` and ``landlords-client``:
 ```powershell
 java -jar landlords-server/target/landlords-server-#{version}.jar -p 1024
 java -jar landlords-client/target/landlords-client-#{version}.jar -p 1024 -h 127.0.0.1
 ```
-客户端亦可直接运行，程序会自动拉取[Serverlist](https://github.com/ainilili/ratel/blob/master/serverlist.json)中的公网服务器：
+You can also run the client on its own. It fetches the public servers from the [Serverlist](https://github.com/ainilili/ratel/blob/master/serverlist.json):
 ```powershell
 java -jar landlords-client/target/landlords-client-#{version}.jar
 ```
-**注意**，实际运行中请将``#{version}``改为当前运行版本！
-## 玩法介绍
-在线试玩：[传送门](http://ratel.isnico.com)
+**Note:** replace ``#{version}`` with the version you are running!
+
+To run it with Docker, see [docker/README.md](docker/README.md).
+
+## How to play
+Play online: [here](http://ratel.isnico.com)
 
 ![demo](demo.gif)
 
-### 出牌规则
-所有牌型：
+### Card rules
+All cards:
 ```
 ┌──┐──┐──┐──┐──┐──┐──┐──┐──┐──┐──┐──┐──┐──┐──┐
 │3 |4 |5 |6 |7 |8 |9 |10|J |Q |K |A |2 |S |X |
 │♦ |♦ |♦ |♦ |♦ |♦ |♦ |♦ |♦ |♦ |♦ |♦ |♦ |  |  |
 └──┘──┘──┘──┘──┘──┘──┘──┘──┘──┘──┘──┘──┘──┘──┘
 ```
-示例：
- - 王炸：``sx``
- - 顺子：``34567``
- - 三带一：``3334``
- - 飞机：``333444a2``
- - 单张10：``0``或者``t``
- - 单张A：``a``或者``1``
- - 封顶顺子：``34567890jqka``
- - 不想出牌： ``pass``或``p``
- - 退出： ``exit``或者``e``
- - [更多](https://zh.wikipedia.org/zh-sg/%E9%AC%A5%E5%9C%B0%E4%B8%BB)
+Examples:
+ - Rocket (both jokers): ``sx``
+ - Straight: ``34567``
+ - Three with one: ``3334``
+ - Airplane: ``333444a2``
+ - Single 10: ``0`` or ``t``
+ - Single A: ``a`` or ``1``
+ - Longest straight: ``34567890jqka``
+ - Pass: ``pass`` or ``p``
+ - Exit: ``exit`` or ``e``
+ - [More](https://en.wikipedia.org/wiki/Dou_dizhu)
 
-#### 协议支持
+#### Supported protocols
  - TCP
- - Websocket
+ - WebSocket
 
-Websocket协议的地址为 ``ws://host:port/ratel``，Websocket的端口需要在原端口基础上加1 （如果tcp端口为1024，则ws端口需要为1025）
-## 划水俱乐部
-QQ群 ``699640715``，划水一时爽，一直划水一直爽！
+The WebSocket address is ``ws://host:port/ratel``. The WebSocket port is the TCP port plus 1 (if the TCP port is 1024, the WebSocket port is 1025).
 
-## 生态
+## Slacking club
+QQ group ``699640715``. Slack off once and it feels great; slack off forever and it feels great forever!
+
+## Ecosystem
  - [go-ratel-client](https://github.com/ZuoFuhong/go-ratel)
  - [javafx-ratel-client](https://github.com/marmot-z/javafx-ratel-client)
  - [javascript-ratel-client](https://github.com/marmot-z/js-ratel-client)
- 
-## 教学
- - [Ratel浅析] (https://github.com/HelloGitHub-Team/Article/blob/master/contents/Java/landlords/content.md)
- - [Ratel玩法视频教学] (https://www.bilibili.com/video/av97603585)
+ - Writing your own client? See the [client protocol](PROTOCOL.md).
 
-## 更新日志
- - [更新日志](https://github.com/ainilili/ratel/blob/master/UPDATE.md)
+## Tutorials (in Chinese)
+ - [A look at Ratel](https://github.com/HelloGitHub-Team/Article/blob/master/contents/Java/landlords/content.md)
+ - [Ratel gameplay video](https://www.bilibili.com/video/av97603585)
 
-## 计划
- - 支持高级难度机器人
+## Changelog
+ - [Changelog](https://github.com/ainilili/ratel/blob/master/UPDATE.md)
+
+## Roadmap
+ - Support harder robots
 
 ## More
- - [Serverlist.json](https://github.com/ainilili/ratel/blob/master/serverlist.json) 是当前的服务器列表, 如果你的服务器部署着当前最新版本的服务端并且分享给大家，可以通过PR提交给我们!
- - 如果您想贡献代码，非常欢迎提``PR``，我们将会合并优秀的代码.
- - 如果您发现了``Bug``，非常欢迎提``Issue``给我们.
- - 欢迎扩展其他语言的客户端.
- - 联系我们请发邮件到 ``ainililia@163.com``.
+ - [Serverlist.json](https://github.com/ainilili/ratel/blob/master/serverlist.json) is the current server list. If your server runs the latest server version and you want to share it, send us a PR!
+ - Code contributions are very welcome as a ``PR``; we will merge good code.
+ - If you find a ``bug``, please open an ``issue``.
+ - Clients in other languages are welcome.
+ - To contact us, email ``ainililia@163.com``.
