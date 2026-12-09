@@ -1,60 +1,62 @@
-1. [安装`docker`](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-convenience-script)
+English | [简体中文](README_CN.md)
+
+1. [Install `docker`](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-convenience-script)
   ```
   curl -fsSL https://get.docker.com -o get-docker.sh
   sudo sh get-docker.sh
   ```
-2. 客户端
-  + 直接使用已经编译好的客户端
-    - `docker` 运行客户端，默认加入公网服务器 `39.105.65.8`
+2. Client
+  + Use the prebuilt client
+    - Run the client with `docker`; it joins the public server `39.105.65.8` by default
       ```
       docker run --rm -it kebyn/ratel:client
       ```
-      等同于
+      which is the same as
       ```
       docker run --rm -it kebyn/ratel:client -- 'java -jar *.jar -h 39.105.65.8'
       ```
-    - `docker` 运行客户端，加入公网服务器 `x.x.x.x`
+    - Run the client with `docker` and join the public server `x.x.x.x`
       ```
       docker run --rm -it kebyn/ratel:client -- 'java -jar *.jar -h x.x.x.x'
       ```
-  + 自行编译 `docker` 客户端
-    - 下载并编译
+  + Build the `docker` client yourself
+    - Download and build
     ```
     git clone https://github.com/ainilili/ratel.git
     cd ratel/docker/client
     docker build -f Dockerfile -t ratel:client .
     ```
-    - 使用 `docker` 运行客户端，默认加入公网服务器 `39.105.65.8`
+    - Run the client with `docker`; it joins the public server `39.105.65.8` by default
     ```
     docker run --rm -it ratel:client
     ```
-    等同于
+    which is the same as
     ```
     docker run --rm -it ratel:client -- 'java -jar *.jar -h 39.105.65.8'
     ```
-    - `docker` 运行客户端，加入公网服务器 `x.x.x.x`
+    - Run the client with `docker` and join the public server `x.x.x.x`
       ```
       docker run --rm -it kebyn/ratel:client -- 'java -jar *.jar -h x.x.x.x'
       ```
-3. 服务端
-  + 直接使用已经编译好的服务端
-    - `docker` 运行客户端，并指定使用`1024`端口
+3. Server
+  + Use the prebuilt server
+    - Run the server with `docker` on port `1024`
       ```
       docker run --rm -d -p 1024:1024 kebyn/ratel:server
       ```
-  + 自行编译 `docker` 客户端
-    - 下载并编译
+  + Build the `docker` server yourself
+    - Download and build
     ```
     git clone https://github.com/ainilili/ratel.git
     cd ratel/docker/server
     docker build -f Dockerfile -t ratel:server .
     ```
-    - 使用 `docker` 运行客户端
+    - Run the server with `docker`
     ```
     docker run --rm -d -p 1024:1024 ratel:server
     ```
-    等同于
+    which is the same as
     ```
     docker run --rm -d -p 1024:1024 ratel:server -- 'java -jar *.jar -p 1024'
     ```
-    > 确保服务器防火墙允许`1024`端口访问，并且没有其它应用占用`1024`端口
+    > Make sure the server firewall allows port `1024` and no other app is using port `1024`.
